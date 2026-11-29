@@ -5,7 +5,6 @@ input,select,textarea{font-size:16px}            /* stops iPhone zoom when typin
 button,.btn{min-height:44px}
 .x{width:32px;height:32px;font-size:16px;line-height:1;padding:0;font-weight:400}
 
-/* زرار السلة العائم مخفي تماماً على أجهزة الكمبيوتر */
 #floating-cart-btn { display: none; }
 
 @media(max-width:760px){
@@ -13,11 +12,9 @@ button,.btn{min-height:44px}
   nav{display:flex!important;order:3;width:100%;margin:0;border-top:1px solid var(--ink);padding-top:6px}
   nav a{flex:1;text-align:center;padding:8px 0;font-size:14px}
   
-  /* إخفاء زرار الكارت القديم من الهيدر وإخفاء الواتساب في الموبايل فقط */
   #cb{display:none!important}
   #wa{display:none!important}
 
-  /* زرار السلة العائم للموبايل بديل الواتساب */
   #floating-cart-btn{
     display:flex!important;
     position:fixed;
