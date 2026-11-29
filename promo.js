@@ -1,7 +1,6 @@
 /* EATHER discount codes */
 
 (function () {
-  // منع إنشاء خانة الخصم أكثر من مرة
   if (document.getElementById("pbox")) return;
 
   let cur = null; // the applied code: { code, def }
