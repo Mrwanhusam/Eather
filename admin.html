@@ -156,7 +156,7 @@ $("#m").innerHTML=`<div class="bar tb">${["All",...TS].map(s=>`<button data-tf="
 return `<div class="tk"><h4>${e(t.ticket_no)} · ${e(t.topic)}</h4><small>${e(t.name)} · ${e(t.email)}${t.phone?" · "+e(t.phone):""}${t.order_no?" · Order "+e(t.order_no):""}</small><small>${new Date(t.created_at).toLocaleString("en-GB",{timeZone:"Africa/Cairo",dateStyle:"medium",timeStyle:"short"})}</small><p>${e(t.message)}</p>
 <select data-ts="${e(t.ticket_no)}">${TS.map(s=>`<option ${s==t.status?"selected":""}>${s}</option>`).join("")}</select>
 <div style="margin-top:12px"><textarea data-tn="${e(t.ticket_no)}" rows="2" placeholder="Internal note">${e(t.notes||"")}</textarea><button class="btn o" data-ns="${e(t.ticket_no)}">Save note</button></div>
-<div class="acts"><a class="btn o" href="mailto:${e(t.email)}?subject=${sub}">Reply by email</a>${wp}</div></div>`}).join("")||"<p>No tickets here.</p>");
+<div class="acts"><a class="btn o" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(t.email)}&su=${sub}">Reply by email</a>${wp}</div></div>`}).join("")||"<p>No tickets here.</p>");
 $("#tq").oninput=x=>{TQ=x.target.value.toLowerCase();const p=x.target.selectionStart;tdraw();$("#tq").focus();$("#tq").setSelectionRange(p,p)};
 document.querySelectorAll("[data-tf]").forEach(b=>b.onclick=()=>{TF=b.dataset.tf;tdraw()});
 document.querySelectorAll("[data-ts]").forEach(s=>s.onchange=async()=>{const t=TK.find(x=>x.ticket_no==s.dataset.ts);t.status=s.value;try{await post({action:"ticket_status",ticket_no:t.ticket_no,status:t.status})}catch(x){alert(x.message=="auth"?"Session expired. Sign in again.":"Could not update status.")}});
