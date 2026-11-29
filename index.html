@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" class="js"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EATHER — Silent Chaos</title>
 <meta name="description" content="EATHER: elevated, Architectural streetwear from Egypt. Built heavy. Cut precise. ">
 <meta property="og:title" content="EATHER — Silent Chaos"><meta property="og:type" content="website">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FFFFFF;--ink:#000000;--g1:#666666;--g2:#E5E5E5;--w:#FFFFFF;--ac:#000000}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
@@ -85,17 +85,14 @@ footer{padding:4vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--w);padding:12px 22px;z-index:40;display:none}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 
-/* إضافات الـ Gallery للصور المتعددة */
 .gallery { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; max-width: 100%; }
 .gallery img { width: 100%; aspect-ratio: 4/5; object-fit: cover; flex-shrink: 0; scroll-snap-align: start; background: var(--g2); }
 .gallery::-webkit-scrollbar { height: 6px; }
 .gallery::-webkit-scrollbar-thumb { background: var(--ink); }
 .gallery::-webkit-scrollbar-track { background: var(--g2); }
 
-/* زرار السلة العائم المخصص للموبايل */
 #floating-cart-btn { display: none; }
 
-/* Size chart as a drop-down inside the product modal */
 .sc{margin-top:18px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
 .sc summary{cursor:pointer;font-weight:600;padding:12px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
 .sc summary::-webkit-details-marker{display:none}
@@ -144,7 +141,6 @@ footer{padding:4vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style><link rel="stylesheet" href="mobile.css">
-<script>document.documentElement.classList.add('js')</script>
 <style id="premium">
 :root{--hh:58px}
 html{scroll-behavior:smooth;scroll-padding-top:var(--hh)}
@@ -284,20 +280,21 @@ html:has(body.lock){overflow:hidden}
 <br><button class="btn" id="fgo" type="button">Get my size</button><p class="note" id="fres" aria-live="polite"></p></div></div>
 <div><table><thead><tr><th>Size</th><th>Weight</th></tr></thead><tbody id="ladder"></tbody></table></div></div></section>
 
-<section id="support"><div><h2>Support</h2><p>Questions about an order, payment or sizing? Send a ticket. You get a reply by email.</p></div>
-<form name="support" method="POST" data-netlify="true" netlify-honeypot="bot" id="tf">
-<input type="hidden" name="form-name" value="support"><p class="hide"><input name="bot"></p>
+<section id="support"><div><h2>Support</h2><p>Questions about an order, payment or sizing? Send a ticket and get a reply by email.</p></div>
+<form name="support" method="POST" id="tf">
+<p class="hide"><input name="bot" tabindex="-1" autocomplete="off"></p>
 <label for="tn">Name</label><input id="tn" name="name" required>
 <label for="te">Email</label><input id="te" type="email" name="email" required>
-<label for="tc">Category</label><select id="tc" name="category"><option>Order</option><option>Payment</option><option>Sizing</option><option>Return</option><option>Other</option></select>
-<label for="to">Order number</label><input id="to" name="order_number" required>
-<label for="tm">Message</label><textarea id="tm" name="message" rows="4" required></textarea><br><br>
-<button class="btn send" type="submit">Send ticket</button></form></section>
+<label for="tc">Topic</label><select id="tc" name="topic"><option>Order</option><option>Sizing</option><option>Shipping</option><option>Exchange/Return</option><option>Other</option></select>
+<label for="to">Order number (optional)</label><input id="to" name="order_no">
+<label for="tp">Phone (optional)</label><input id="tp" type="tel" name="phone" style="grid-column:1;grid-row:5">
+<label for="tm" style="grid-row:7">Message</label><textarea id="tm" name="message" rows="4" required style="grid-row:8"></textarea><br><br>
+<p id="tmsg" role="status" aria-live="polite" style="grid-column:1/-1;grid-row:9;margin-top:24px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#666"></p>
+<button class="btn send" type="submit" style="grid-row:10">Send ticket</button></form></section>
 
 <footer><b>EATHER</b><span>Cairo, Egypt. Shipping across Egypt.</span><span><a href="shipping.html">Shipping &amp; returns</a> · <a href="size-chart.html">Size chart</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></footer>
-<a id="wa" href="https://wa.me/201158491356" target="_blank" rel="noopener">WhatsApp</a>
+<a id="wa" href="https://wa.me/201555086678" target="_blank" rel="noopener">WhatsApp</a>
 
-<!-- زرار السلة العائم للموبايل -->
 <button type="button" id="floating-cart-btn" aria-label="Open Cart">CART <span class="badge" id="float-cart-count">0</span></button>
 
 <div class="mask" id="mask"></div>
@@ -347,28 +344,27 @@ html:has(body.lock){overflow:hidden}
 #cart #po:hover::after{transform:translateX(6px)}
 @media(max-width:600px){#cart #of .row2{grid-template-columns:1fr;gap:0}#cart #of input,#cart #of select,#cart #of textarea{font-size:16px}}
 </style>
-<aside class="panel" id="cart" aria-label="Cart"><div class="ch"><h2>Cart <span id="cc">(0)</span></h2><button class="x" data-close aria-label="Close cart">×</button></div><div id="items"></div><div id="sum"></div>
-<form name="orders" method="POST" data-netlify="true" netlify-honeypot="bot" id="of" enctype="multipart/form-data" class="hide">
+<aside class="panel empty" id="cart" aria-label="Cart"><div class="ch"><h2>Cart <span id="cc">(0)</span></h2><button class="x" data-close aria-label="Close cart">×</button></div><div id="items"><p>Your cart is empty.</p><button type="button" class="cs" id="cs">Continue shopping</button></div><div id="pbox" style="margin:14px 0 6px"><div style="display:flex;gap:8px"><input id="pc" placeholder="Discount code" autocapitalize="characters" autocomplete="off" style="flex:1"><button class="btn o" id="pa" type="button" style="width:auto;display:inline-block;padding:10px 18px">Apply</button></div><p class="note" id="pn" aria-live="polite"></p></div><div id="sum"></div>
+<form name="orders" method="POST" id="of" enctype="multipart/form-data" class="hide">
 <input type="hidden" name="form-name" value="orders"><p class="hide"><input name="bot"></p>
-<input type="hidden" name="order" id="oo"><input type="hidden" name="order_id" id="oi"><input type="hidden" name="subtotal" id="os"><input type="hidden" name="shipping" id="oh"><input type="hidden" name="lines" id="ol"><input type="hidden" name="total" id="ot">
+<input type="hidden" name="order" id="oo" value=""><input type="hidden" name="order_id" id="oi" value=""><input type="hidden" name="subtotal" id="os" value="0"><input type="hidden" name="shipping" id="oh" value="0"><input type="hidden" name="lines" id="ol" value=""><input type="hidden" name="total" id="ot" value="0 EGP">
 <div class="dl">Delivery details</div>
 <label for="n1">Full name</label><input id="n1" name="name" required>
 <div class="row2"><div><label for="n2">Email</label><input id="n2" type="email" name="email" required></div><div><label for="n3">Phone / WhatsApp</label><input id="n3" name="phone" required></div></div>
 <label for="n4">Address</label><textarea id="n4" name="address" rows="2" required></textarea>
-<div class="row2"><div><label for="n5">City</label><input id="n5" name="city" required></div><div><label for="zn">Shipping zone</label><select id="zn" name="zone"></select></div></div>
+<div class="row2"><div><label for="n5">City</label><input id="n5" name="city" required></div><div><label for="zn">Shipping zone</label><select id="zn" name="zone"><option>Cairo &amp; Giza</option><option>Alexandria &amp; Delta</option><option>Canal &amp; Upper Egypt</option><option>Other governorates</option></select></div></div>
 <label for="pm">Payment method</label><select id="pm" name="payment"></select>
 <div class="box hide" id="pi"><div id="pt"></div><label for="pr">Transfer reference</label><input id="pr" name="reference"><label for="ps">Screenshot of transfer</label><input id="ps" type="file" name="proof" accept="image/*"></div>
 <p class="note">We confirm your order by WhatsApp. Transfers are verified before shipping.</p>
-<button class="btn" type="submit" id="po">Place order</button></form>
+<button class="btn" type="submit" id="po">Place order</button><input type="hidden" name="promo" id="oc" value=""><input type="hidden" name="discount" id="od" value="0"></form>
 <button class="btn" id="co" style="width:100%;margin-top:14px">Checkout</button></aside>
 <div class="panel" id="modal" role="dialog" aria-modal="true"></div><div id="toast" role="status"></div>
 
-<!-- ملف المنتجات -->
 <script src="products.js"></script>
 
 <script>
 /* ===== Checkout & Payment Setup ===== */
-const WA="201158491356";
+const WA="201555086678";
 const PAY={cod:{n:"Cash on delivery",egy:1,t:""},
 insta:{n:"InstaPay",egy:1,t:"Send the exact total via InstaPay: <a href=\"https://ipn.eg/S/marwanqn1/instapay/3NLVzO\" target=\"_blank\" rel=\"noopener\"><b>Open InstaPay link</b></a>"},
 wallet:{n:"E-wallet",egy:1,t:"Send the exact total to this wallet number: <b>01158491356</b>"},
@@ -380,12 +376,10 @@ const SZ=[["S","60–72"],["M","73–85"],["L","86–100"],["XL","101–120"],["
 const $=s=>document.querySelector(s),cart=[];let cat="All";
 const price=u=>Math.round(u).toLocaleString()+" EGP";
 
-// صورة الغلاف (أول صورة في المصفوفة)
 const thumb=p=>`<div class="img">
   ${p.imgs && p.imgs.length ? `<img src="${p.imgs[0]}" alt="${p.n}">${p.imgs.length>1?`<img class="alt" src="${p.imgs[1]}" alt="">`:""}` : `<div class="placeholder">${p.n}</div>`}
 </div>`;
 
-// شريط الصور لما تفتح المنتج
 const gallery=p=>`<div class="gallery">
   ${p.imgs ? p.imgs.map(i=>`<img src="${i}" alt="${p.n}">`).join("") : ""}
 </div>`;
@@ -451,7 +445,10 @@ const url="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
 cart.length=0;$("#oi").value="";upd();hide();$("#of").classList.add("hide");$("#co").classList.remove("hide");
 $("#modal").innerHTML=`<button class="x" data-close>×</button><h2>Order received</h2><p>Last step: send us the confirmation message on WhatsApp so we can confirm your order.</p><br><a class="btn" href="${url}" target="_blank" rel="noopener">Confirm on WhatsApp</a>`;
 show("#modal");window.open(url,"_blank")});
-send($("#tf"),()=>toast("Ticket sent. We will reply by email."));
+$("#tf").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,b=f.querySelector("button[type=submit]"),m=$("#tmsg");b.disabled=true;m.style.color="#666";m.textContent="Sending…";
+try{const d={};new FormData(f).forEach((v,k)=>d[k]=v);const r=await fetch("/api/tickets",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});const j=await r.json().catch(()=>({}));
+if(!r.ok||!j.ok)throw new Error(j.error||"");f.reset();m.style.color="#000";m.textContent=j.ticket_no?"Ticket "+j.ticket_no+" received. "+(j.confirmation_sent===false?"We could not send a confirmation email, but your ticket is saved. ":"A confirmation was sent to your email. ")+"We will reply by email soon. For faster help, WhatsApp +20 155 508 6678.":"Thank you. We will reply by email soon."}
+catch(x){m.style.color="#c62828";m.textContent=(x&&x.message)||"Could not send your ticket. Please try again or use WhatsApp."}b.disabled=false});
 grid();upd();
 </script>
 <script src="promo.js"></script>
@@ -460,11 +457,9 @@ grid();upd();
 (function(){const b=window.upd;window.upd=function(){b.apply(this,arguments);const c=document.getElementById("cart"),n=cart.reduce((a,i)=>a+i.q,0);c.classList.toggle("empty",!cart.length);if(cart.length&&!document.getElementById("pm").options.length)pays();document.getElementById("cc").textContent="("+n+")";if(!cart.length){const it=document.getElementById("items");if(!it.querySelector(".cs"))it.insertAdjacentHTML("beforeend",'<button type="button" class="cs" id="cs">Continue shopping</button>')}};document.addEventListener("click",e=>{if(e.target.closest("#cs")){hide();const s=document.getElementById("shop");if(s)s.scrollIntoView({behavior:"smooth"})}});window.upd()})();
 </script>
 
-<!-- Vercel Speed Insights (تهيئة لصفحات HTML الثابتة) -->
+<!-- Vercel Speed Insights -->
 <script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
-
-</body>
-</html>
+</body></html>
